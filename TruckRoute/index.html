@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#222b39"><title>TruckRoute GPS</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="ground" aria-hidden="true"></div>
+<div id="haze" aria-hidden="true"></div>
+<video id="sky" playsinline muted loop disablepictureinpicture disableremoteplayback aria-hidden="true" hidden></video>
+<canvas id="map" aria-label="Mapa do Euro Truck Simulator 2"></canvas>
+<div id="loading">Preparando o mapa…</div>
+<main hidden>
+ <section class="turn panel" aria-label="Próxima manobra">
+  <div id="status"><i></i><span id="mode">Demonstração</span></div>
+  <div class="instruction"><div id="arrow"></div><div class="info"><strong id="distance"></strong><div id="maneuver"></div></div></div>
+  <div id="then" hidden>Depois <span id="secondArrow"></span><b id="secondDistance"></b></div>
+ </section>
+ <aside id="heading">
+  <div id="clock" class="panel" aria-label="Hora do jogo"></div>
+  <button id="compass" class="panel" aria-label="Orientação do mapa"><b>N</b><span></span></button>
+ </aside>
+ <div id="tools">
+  <button id="audio" class="panel" aria-label="Instruções de voz"></button>
+  <button id="view" class="panel" aria-label="Mudar ângulo de visão">35°</button>
+  <button id="overview" class="panel" aria-label="Visão geral da rota"></button>
+  <button id="follow" class="panel" aria-label="Centralizar caminhão"></button>
+ </div>
+ <div id="zoom" class="panel"><button id="plus" aria-label="Aproximar"></button><button id="minus" aria-label="Afastar"></button></div>
+ <div id="speedBox">
+  <div id="sign" aria-label="Limite de velocidade">–</div>
+  <div class="dial panel"><strong id="speed">0</strong><small>km/h</small></div>
+  <div id="gear" class="panel" aria-label="Marcha"></div>
+ </div>
+ <button id="fuelBox" class="panel" aria-label="Combustível e autonomia">
+  <svg viewBox="0 0 72 72" class="gauge" fill="none" stroke-linecap="round" stroke-width="4">
+   <path d="M11 56 A32 32 0 1 1 61 56" stroke="var(--edge)"/>
+   <path id="tank" d="M11 56 A32 32 0 1 1 61 56" stroke="currentColor" pathLength="100"/>
+  </svg>
+  <span id="pump"></span><b id="litres"></b>
+ </button>
+ <div id="toast" role="status" hidden></div>
+ <section id="dock" class="panel">
+  <button id="search" aria-label="Buscar destino"></button>
+  <button id="trip" aria-label="Detalhes da viagem">
+   <span class="destination"><span id="flag"></span><span id="target"></span></span>
+   <span class="numbers"><b id="eta"></b><span id="time"></span><span id="km"></span></span>
+   <span id="load" hidden></span>
+  </button>
+  <button id="menu" aria-label="Menu"></button>
+  <div class="track"><div id="progress"></div></div>
+ </section>
+</main>
+<dialog id="sheet"><div class="head"><h2></h2><button id="close" aria-label="Fechar"></button></div><div id="content"></div></dialog>
+<script src="nav.js"></script><script src="terrain.js"></script><script src="mapview.js"></script><script src="awake.js"></script><script src="app.js"></script></body></html>
